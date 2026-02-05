@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Self Control Tracker 2026</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- PWA & ICONS -->
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+
+  <!-- iOS PWA SETTINGS -->
+  <meta name="theme-color" content="#22c55e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <!-- STYLES -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <h1>Self Control</h1>
+  <p class="subtitle">Discipline builds destiny</p>
+
+  <!-- STREAK CARD -->
+  <div class="card">
+    <div class="streak-container">
+      <div id="streakBadge" class="streak-badge">🔥 0</div>
+      <div id="bestBadge" class="best-badge">🏅 Best: 0</div>
+    </div>
+    <button onclick="markClean()">I'm Clean Today ✅</button>
+  </div>
+
+  <div class="motivation">
+    <p id="quote"></p>
+  </div>
+
+  <!-- CALENDAR -->
+  <div class="nav">
+    <button onclick="prevMonth()">◀</button>
+    <span id="monthLabel"></span>
+    <button onclick="nextMonth()">▶</button>
+  </div>
+
+  <div id="calendar"></div>
+
+  <button class="secondary" onclick="showYearReport()">📊 Weekly Report</button>
+  <button class="danger" onclick="resetApp()">🔁 Reset Tracker</button>
+
+</div>
+
+<!-- CONFETTI -->
+<div id="confetti"></div>
+
+<!-- WEEKLY SUMMARY -->
+<div id="weeklyModal" class="modal">
+  <div class="modal-box small">
+    <h3>📊 Weekly Summary</h3>
+    <p id="weeklyText"></p>
+    <button onclick="closeWeekly()">Close</button>
+  </div>
+</div>
+
+<!-- YEAR REPORT -->
+<div id="yearModal" class="modal">
+  <div class="modal-box">
+    <h3>📅 2026 Progress</h3>
+    <div id="yearGrid"></div>
+    <button onclick="closeYearReport()">Close</button>
+  </div>
+</div>
+
+<!-- SCRIPT -->
+<script src="script.js"></script>
+
+<!-- SERVICE WORKER -->
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js");
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(180deg, #020617, #0f172a);
+  color: white;
+  padding: 16px;
+}
+
+.app {
+  max-width: 360px;
+  margin: auto;
+  text-align: center;
+}
+
+.subtitle { opacity: 0.7; margin-bottom: 16px; }
+
+.card {
+  background: #020617;
+  border-radius: 20px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+/* STREAK BADGES */
+.streak-container {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.streak-badge, .best-badge {
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.streak-badge { background: #22c55e; color: black; }
+.best-badge { background: #38bdf8; color: black; }
+
+/* BUTTONS */
+button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.secondary { background: #38bdf8; }
+.danger { background: #ef4444; color: white; }
+
+/* CALENDAR */
+.nav { display: flex; justify-content: space-between; margin-bottom: 8px; }
+
+#calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.day {
+  background: #1e293b;
+  border-radius: 6px;
+  padding: 8px;
+  opacity: 0.4;
+}
+
+.day.clean {
+  background: #22c55e;
+  color: black;
+  opacity: 1;
+}
+
+/* CONFETTI */
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 8px;
+  height: 12px;
+  animation: fall 1.5s linear forwards;
+}
+
+@keyframes fall {
+  to { transform: translateY(100vh) rotate(720deg); }
+}
+
+/* MODALS */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-box {
+  background: #020617;
+  padding: 14px;
+  border-radius: 18px;
+  width: 95%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-box.small { width: 80%; }
+
+/* YEAR GRID */
+#yearGrid { display: flex; flex-direction: column; gap: 16px; }
+
+.month-block {
+  background: #020617;
+  border-radius: 14px;
+  padding: 10px;
+}
+
+.month-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+/* PROGRESS BAR */
+.progress {
+  height: 6px;
+  background: #1e293b;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #86efac, #22c55e);
+}
+
+/* HEATMAP */
+.month-days {
+  display: grid;
+  grid-template-columns: repeat(7, 10px);
+  gap: 3px;
+}
+
+.year-day {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.l1 { background: #bbf7d0 }
+.l2 { background: #86efac }
+.l3 { background: #4ade80 }
+.l4 { background: #22c55e }
+
+.year-day span {
+  font-size: 7px;
+  font-weight: bold;
+  color: black;
+}
